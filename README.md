@@ -3,11 +3,31 @@
 Learns how a healthy DC motor vibrates, then beeps when vibration rises above that level.
 
 ## Hardware
-Raspberry Pi 4, KY-002 vibration sensor, KY-012 buzzer, DC motor on its own batteries.
-Wiring: see [docs/wiring.md](docs/wiring.md).
+Raspberry Pi 4, KY-002 vibration sensor, KY-012 buzzer, DC motor on its own batteries,
+female-to-female jumper wires.
+
+## Wiring (Pi powered off and unplugged)
+
+| Part | Leg on the module | Pi physical pin | Pi name |
+|---|---|---|---|
+| Vibration sensor | S (signal) | 29 | GPIO 5 |
+| Vibration sensor | middle (+) | 1 | 3.3V |
+| Vibration sensor | - | 6 | Ground |
+| Buzzer | S (signal) | 15 | GPIO 22 |
+| Buzzer | - | 14 | Ground |
+| Buzzer | middle | not connected | |
+
+The code uses GPIO numbers; the wires go on physical pin numbers.
+Pin 1 is at the SD card end of the header, on the inner row. Odd numbers run along
+that row, even numbers along the outer row (type `pinout` on the Pi to see a map).
+
+- Check the letters printed on your module.
+- Never use pins 2 or 4 (5V) for these parts.
+- Never connect the motor to the Pi.
+- Tape the sensor firmly on the motor.
 
 ## Get the code
-On the Pi, with internet (replace Shree2604):
+On the Pi, with internet:
 
     deactivate 2>/dev/null
     cd ~
@@ -15,7 +35,7 @@ On the Pi, with internet (replace Shree2604):
     cd predictive-maintenance-pi
 
 ## Run in this order
-Wire the parts with the Pi powered off (docs/wiring.md). Run everything from this folder.
+Wire the parts with the Pi powered off (see Wiring above). Run everything from this folder.
 
 **1. Set up (once)**: this project has its own environment in `.venv`
 
@@ -67,4 +87,3 @@ Set up the other project once first, using its README.
 
     cd ~/predictive-maintenance-pi
     git pull
-
