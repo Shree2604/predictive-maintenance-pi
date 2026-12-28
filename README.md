@@ -1,12 +1,19 @@
-# Predictive Maintenance on Raspberry Pi
+# ⚙️ Predictive Maintenance on Raspberry Pi
 
-Learns how a healthy DC motor vibrates, then beeps when vibration rises above that level.
+### Your motor shakes. Your Pi notices.
 
-## Hardware
+Teach it what healthy feels like, and it beeps when vibration rises above that.
+
+**📡 Learn healthy** → **🪙 Add a coin** → **🔔 Hear the alert**
+
+[Wiring](#-wiring) · [Get started](#-get-the-code) · [How it works](#-how-it-works) · [Shut down](#-shut-down-or-restart-the-pi)
+
+## 🧰 What you need
 Raspberry Pi 4, KY-002 vibration sensor, KY-012 buzzer, DC motor on its own batteries,
 female-to-female jumper wires.
 
-## Wiring (Pi powered off and unplugged)
+## 🔌 Wiring
+**Power off and unplug the Pi first.**
 
 | Part | Leg on the module | Pi physical pin | Pi name |
 |---|---|---|---|
@@ -21,12 +28,12 @@ The code uses GPIO numbers; the wires go on physical pin numbers.
 Pin 1 is at the SD card end of the header, on the inner row. Odd numbers run along
 that row, even numbers along the outer row (type `pinout` on the Pi to see a map).
 
-- Check the letters printed on your module.
-- Never use pins 2 or 4 (5V) for these parts.
-- Never connect the motor to the Pi.
-- Tape the sensor firmly on the motor.
+- ✅ Check the letters printed on your module.
+- ⛔ Never use pins 2 or 4 (5V) for these parts.
+- ⛔ Never connect the motor to the Pi.
+- 📌 Tape the sensor firmly on the motor.
 
-## Get the code
+## 📥 Get the code
 On the Pi, with internet:
 
     deactivate 2>/dev/null
@@ -34,8 +41,8 @@ On the Pi, with internet:
     git clone https://github.com/Shree2604/predictive-maintenance-pi.git
     cd predictive-maintenance-pi
 
-## Run in this order
-Wire the parts with the Pi powered off (see Wiring above). Run everything from this folder.
+## 🚀 Five steps to your first alert
+Wire the parts first. Run everything from this folder.
 
 **1. Set up (once)**: this project has its own environment in `.venv`
 
@@ -64,26 +71,28 @@ In every new terminal, go to this folder and run `source .venv/bin/activate`.
     python test.py
 
 Once it shows HEALTHY, switch the motor off, tape on a coin and switch it on.
+
+🎉 **Heard the beep? Your detector works.**
+
 Train again if you move the rig or change batteries.
 
-## How it works
+## 🧠 How it works
 A statistical anomaly detector: it averages vibration counts over 5 seconds and sets
 limit = highest healthy average + max(2 x standard deviation, 1).
 Three readings in a row above the limit raise an alert.
 
-## Limits
+## ⚠️ Limits
 A demo only. It detects a change in vibration, not the fault type or time to failure.
 
-## Switching to the other project
-Each project has its own `.venv`. Stop the running script, then:
+## ⏻ Shut down or restart the Pi
 
-    deactivate
-    cd ~/face-attendance-pi
-    source .venv/bin/activate
+    sudo shutdown -h now
 
-Set up the other project once first, using its README.
+Wait until the green LED stops blinking before unplugging the power.
 
-## Updating to the latest code
+    sudo reboot
+
+## 🔄 Updating to the latest code
 
     cd ~/predictive-maintenance-pi
     git pull
